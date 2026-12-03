@@ -35,6 +35,16 @@ if (mediaItems.length) {
 }
 
 const galleries = {
+  mkcc: [
+    ['01-city-map', 'Port Null city map and power-sector controls'],
+    ['02-power', 'Power utility: steam generation and backup gensets'],
+    ['03-water', 'Water utility: treatment, dosing, storage, and distribution'],
+    ['04-gas', 'Gas utility: compression, regulation, and distribution'],
+    ['05-traffic', 'Traffic management: three intersections and signal states'],
+    ['06-communications', 'Network operations: 911 trunks, cell power, and public-safety radio'],
+    ['07-distribution', 'Substation: four feeders and downstream dependencies'],
+    ['08-team-cities', 'Range administration: isolated cities and sector state'],
+  ],
   rallypoint: [
     ['01-dashboard', 'Attack dashboard: kill chain status, campaign metrics, and the running operator log'],
     ['02-operator-note', 'Dashboard with an operator note open'],
@@ -56,7 +66,7 @@ const galleries = {
     ['04-cards', 'Card layout with syntax-highlighted code blocks'],
   ],
 };
-const projectNames = { rallypoint: 'EC RallyPoint', playbook: 'EC Playbook' };
+const projectNames = { rallypoint: 'EC RallyPoint', playbook: 'EC Playbook', mkcc: 'Port Null / MKCC' };
 
 const imageDialog = document.querySelector('#image-dialog');
 if (imageDialog && typeof imageDialog.showModal === 'function') {
@@ -74,9 +84,10 @@ if (imageDialog && typeof imageDialog.showModal === 'function') {
   };
   document.querySelectorAll('.screenshot-link').forEach(link => link.addEventListener('click', event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    if (!galleries[link.dataset.gallery]) return;
     event.preventDefault();
     gallery = link.dataset.gallery;
-    index = 0;
+    index = Math.max(0, galleries[gallery].findIndex(([file]) => link.href.endsWith(`/${file}.png`)));
     show(0);
     imageDialog.showModal();
   }));
